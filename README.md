@@ -46,7 +46,7 @@ ResumeIQ evaluates uploaded PDF and DOCX resumes using a transparent 100-point e
 ## Architecture
 
 ```text
-ai-resume-analyzer/
+ResumeIQ/
 ├── client/                     # React + Vite + Tailwind CSS SPA
 │   ├── src/
 │   │   ├── components/         # AppShell (responsive collapsible sidebar), ScoreCharts, ResumeUploadCard, Builder preview
