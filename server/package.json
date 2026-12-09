@@ -1,0 +1,35 @@
+{
+  "name": "ai-resume-analyzer-server",
+  "version": "1.0.0",
+  "description": "Backend REST API for AI-Powered Resume Analyzer",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "build": "node --check server.js",
+    "test": "vitest run --pool=forks --poolOptions.forks.singleFork --testTimeout=90000"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mammoth": "^1.13.1",
+    "mongoose": "^8.9.5",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9",
+    "supertest": "^7.0.0",
+    "vitest": "^3.0.4"
+  }
+}

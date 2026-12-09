@@ -1,0 +1,5 @@
+scikit-learn>=1.6.0
+nltk>=3.9.0
+spacy>=3.7.0
+# Dense semantic embeddings (CPU PyTorch + all-MiniLM-L6-v2):
+sentence-transformers>=3.0.0
