@@ -519,7 +519,7 @@ export default function AdminDashboardPage() {
             </span>
           </div>
           <span className="text-slate-500 dark:text-slate-400">
-            {system?.service || "ai-resume-analyzer-api"}
+            {system?.service || "resumeiq-api"}
           </span>
         </section>
       </div>

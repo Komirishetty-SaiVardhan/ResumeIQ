@@ -1,5 +1,7 @@
 # ResumeIQ — AI Resume Intelligence Platform
 
+**Live Demo:** [https://resumeiq-1-drvl.onrender.com](https://resumeiq-1-drvl.onrender.com)
+
 ResumeIQ is a production-ready full-stack SaaS platform for resume evaluation, transparent ATS compatibility scoring, NLP-powered job description matching, prioritized skill-gap roadmaps, multi-template resume building with PDF export, and role-protected admin diagnostics.
 
 ---

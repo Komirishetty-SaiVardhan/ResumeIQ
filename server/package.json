@@ -1,7 +1,7 @@
 {
-  "name": "ai-resume-analyzer-server",
+  "name": "resumeiq-server",
   "version": "1.0.0",
-  "description": "Backend REST API for AI-Powered Resume Analyzer",
+  "description": "Backend REST API for ResumeIQ",
   "type": "module",
   "main": "server.js",
   "engines": {

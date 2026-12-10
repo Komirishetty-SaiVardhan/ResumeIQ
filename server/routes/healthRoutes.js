@@ -13,7 +13,7 @@ router.get("/", (_req, res) => {
     success: true,
     data: {
       status: "ok",
-      service: "ai-resume-analyzer-api",
+      service: "resumeiq-api",
       uptimeSeconds: Math.floor(process.uptime()),
       timestamp: new Date().toISOString(),
       database: {

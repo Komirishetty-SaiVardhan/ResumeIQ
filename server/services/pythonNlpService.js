@@ -12,25 +12,47 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const NLP_SCRIPT_PATH = path.resolve(__dirname, "../nlp/nlp_pipeline.py");
 
-let workerProc = null;
-let stdoutBuffer = "";
-let nextReqId = 1;
-const pendingRequests = new Map();
+const WORKER_STATE_KEY = Symbol.for("resumeiq.pythonNlpWorkerState");
+const workerState =
+  globalThis[WORKER_STATE_KEY] ||
+  (globalThis[WORKER_STATE_KEY] = {
+    proc: null,
+    stdoutBuffer: "",
+    nextReqId: 1,
+    pendingRequests: new Map(),
+    exitHookRegistered: false,
+  });
+
+export function shutdownNlpWorker() {
+  if (workerState.proc && !workerState.proc.killed) {
+    try {
+      workerState.proc.kill();
+    } catch {
+      // Ignore already-closed process errors
+    }
+  }
+  workerState.proc = null;
+}
+
+if (!workerState.exitHookRegistered) {
+  workerState.exitHookRegistered = true;
+  process.once("exit", shutdownNlpWorker);
+}
 
 function rejectAllPending(reason) {
-  for (const [, entry] of pendingRequests.entries()) {
+  for (const [, entry] of workerState.pendingRequests.entries()) {
     clearTimeout(entry.timer);
     entry.reject(new Error(reason));
   }
-  pendingRequests.clear();
+  workerState.pendingRequests.clear();
 }
 
 function getOrStartWorker() {
-  if (workerProc && !workerProc.killed) {
-    return workerProc;
+  if (workerState.proc && !workerState.proc.killed) {
+    return workerState.proc;
   }
 
-  stdoutBuffer = "";
+  workerState.stdoutBuffer = "";
   const proc = spawn("python", [NLP_SCRIPT_PATH, "--worker"], {
     stdio: ["pipe", "pipe", "pipe"],
     windowsHide: true,
@@ -42,18 +64,18 @@ function getOrStartWorker() {
   proc.stderr?.unref?.();
 
   proc.stdout.on("data", (chunk) => {
-    stdoutBuffer += chunk.toString();
+    workerState.stdoutBuffer += chunk.toString();
     let newlineIdx;
-    while ((newlineIdx = stdoutBuffer.indexOf("\n")) !== -1) {
-      const line = stdoutBuffer.slice(0, newlineIdx).trim();
-      stdoutBuffer = stdoutBuffer.slice(newlineIdx + 1);
+    while ((newlineIdx = workerState.stdoutBuffer.indexOf("\n")) !== -1) {
+      const line = workerState.stdoutBuffer.slice(0, newlineIdx).trim();
+      workerState.stdoutBuffer = workerState.stdoutBuffer.slice(newlineIdx + 1);
       if (!line) continue;
 
       try {
         const parsed = JSON.parse(line);
-        const entry = pendingRequests.get(parsed._reqId);
+        const entry = workerState.pendingRequests.get(parsed._reqId);
         if (entry) {
-          pendingRequests.delete(parsed._reqId);
+          workerState.pendingRequests.delete(parsed._reqId);
           clearTimeout(entry.timer);
           if (parsed._error) {
             entry.reject(new Error(parsed._error));
@@ -68,30 +90,30 @@ function getOrStartWorker() {
   });
 
   proc.on("error", (err) => {
-    workerProc = null;
+    workerState.proc = null;
     rejectAllPending(`Python worker error: ${err.message}`);
   });
 
   proc.on("close", (code) => {
-    workerProc = null;
+    workerState.proc = null;
     rejectAllPending(`Python worker closed with code ${code}`);
   });
 
-  workerProc = proc;
+  workerState.proc = proc;
   return proc;
 }
 
 function sendToWorker(payload, timeoutMs = 90000) {
   return new Promise((resolve, reject) => {
     const proc = getOrStartWorker();
-    const reqId = nextReqId++;
+    const reqId = workerState.nextReqId++;
 
     const timer = setTimeout(() => {
-      pendingRequests.delete(reqId);
+      workerState.pendingRequests.delete(reqId);
       reject(new Error("Python NLP pipeline timed out"));
     }, timeoutMs);
 
-    pendingRequests.set(reqId, { resolve, reject, timer });
+    workerState.pendingRequests.set(reqId, { resolve, reject, timer });
     proc.stdin.write(JSON.stringify({ ...payload, _reqId: reqId }) + "\n");
   });
 }

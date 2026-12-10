@@ -63,7 +63,7 @@ export const getAdminDiagnostics = asyncHandler(async (_req, res) => {
     data: {
       engines,
       system: {
-        service: "ai-resume-analyzer-api",
+        service: "resumeiq-api",
         environment: env.nodeEnv,
         uptimeSeconds: Math.floor(process.uptime()),
         database: {

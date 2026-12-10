@@ -21,7 +21,7 @@ describe("Phase 1: Backend Health, Error Handling & Database Models", () => {
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
     expect(res.body.data.status).toBe("ok");
-    expect(res.body.data.service).toBe("ai-resume-analyzer-api");
+    expect(res.body.data.service).toBe("resumeiq-api");
     expect(res.body.data.database).toHaveProperty("status");
     expect(res.body.data.database).not.toHaveProperty("name");
     expect(res.body.data).not.toHaveProperty("environment");
