@@ -1,6 +1,6 @@
-# ResumeIQ — AI Resume Intelligence Platform
+# ResumeIQ
 
-**Live Demo:** [https://resumeiq-1-drvl.onrender.com](https://resumeiq-1-drvl.onrender.com)
+**Live Deployment:** [https://resumeiq-1-drvl.onrender.com/](https://resumeiq-1-drvl.onrender.com/)
 
 ResumeIQ is a production-ready full-stack SaaS platform for resume evaluation, transparent ATS compatibility scoring, NLP-powered job description matching, prioritized skill-gap roadmaps, multi-template resume building with PDF export, and role-protected admin diagnostics.
 
@@ -31,6 +31,37 @@ ResumeIQ evaluates uploaded PDF and DOCX resumes using a transparent 100-point e
   - Live NLP/AI engine monitoring (`PDF/DOCX Extraction`, `spaCy`, `NLTK`, `Scikit-learn TF-IDF`, `Cosine Similarity`, `Sentence Transformers`, `Gemini API`), platform usage analytics chart, and responsive user role management.
 - **Responsive Design (`320px` – `1920px+`):**
   - Mobile drawer (`< 768px`), collapsible tablet/desktop sidebar (`768px+`), stacked mobile cards / desktop tables, touch-friendly targets, and dark/light theme support.
+
+---
+
+## Screenshots
+
+### Home / Landing Page
+![ResumeIQ Home Page](./screenshots/home.png)
+
+### User Dashboard
+![ResumeIQ User Dashboard](./screenshots/dashboard.png)
+
+### Resume Analyzer
+![ResumeIQ Resume Analyzer](./screenshots/resume-analyzer.png)
+
+### AI Resume Builder
+![ResumeIQ AI Resume Builder](./screenshots/resume-builder.png)
+
+### Job Matcher
+![ResumeIQ Job Matcher](./screenshots/job-matcher.png)
+
+### Skill Gap Roadmap
+![ResumeIQ Skill Gap Roadmap](./screenshots/skill-gap-roadmap.png)
+
+### History & Compare
+![ResumeIQ History and Compare](./screenshots/history-compare.png)
+
+### Admin Dashboard
+![ResumeIQ Admin System Diagnostics](./screenshots/admin-dashboard.png)
+
+### Mobile Responsive View
+![ResumeIQ Mobile Responsive View](./screenshots/mobile-view.png)
 
 ---
 
@@ -68,7 +99,8 @@ ResumeIQ/
 ├── .env.example                # Root environment variable template
 ├── .gitignore                  # Excludes .env, node_modules, dist, uploads, logs, Python caches
 ├── package.json                # Root orchestration scripts
-└── render.yaml                 # Render Blueprint (API Web Service + Static Frontend)
+├── render.yaml                 # Render Blueprint (API Web Service + Static Frontend)
+└── screenshots/                # Desktop & mobile application screenshots
 ```
 
 ---
